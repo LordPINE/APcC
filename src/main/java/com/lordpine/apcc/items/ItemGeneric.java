@@ -112,7 +112,7 @@ public class ItemGeneric extends Item implements IHaloRenderItem, IFlowerCompone
             || meta == 16
             || meta == 17) return EnumRarity.common;
         if (meta == 5 || meta == 7 || meta == 11 || meta == 21) return EnumRarity.uncommon;
-        if (meta == 8) return EnumRarity.rare;
+        if (meta == 8 || meta == 28 || meta == 29 || meta == 30) return EnumRarity.rare;
         if (meta == 4 || meta == 6
             || meta == 9
             || meta == 18
