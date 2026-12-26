@@ -4,6 +4,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 
 import com.lordpine.apcc.blocks.APcCBlocks;
+import com.lordpine.apcc.fluids.APcCFluids;
 import com.lordpine.apcc.items.APcCItems;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -24,6 +25,7 @@ public class CommonProxy {
 
         APcCBlocks.preInit();
         APcCItems.preInit();
+        APcCFluids.preInit();
 
         APolyChromaticCore.LOG.info("I am " + Tags.MODNAME + " at version " + Tags.VERSION);
     }
