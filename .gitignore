@@ -36,3 +36,4 @@ addon.local.gradle.kts
 addon.late.local.gradle
 addon.late.local.gradle.kts
 MCPMappingViewer-1.0.3.jar
+src/main/resources/assets/apcc/textures/items/*.xcf
