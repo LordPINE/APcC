@@ -14,5 +14,5 @@ public class APcCFluids {
         MoltenMagesteelFluid = new Fluid("magesteel_molten");
         FluidRegistry.registerFluid(MoltenMagesteelFluid);
         MoltenMagesteelBlock = BlockFluidAPcC.MoltenMagesteel.create(MoltenMagesteelFluid, Material.lava);
-    }    
+    }
 }

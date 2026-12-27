@@ -1,10 +1,5 @@
 package com.lordpine.apcc.fluids;
 
-import org.apache.commons.lang3.StringUtils;
-
-import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -16,7 +11,14 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
 
+import org.apache.commons.lang3.StringUtils;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockFluidAPcC extends BlockFluidClassic {
+
     public static class MoltenMagesteel extends BlockFluidAPcC {
 
         protected MoltenMagesteel(Fluid fluid, Material material) {
@@ -58,7 +60,7 @@ public class BlockFluidAPcC extends BlockFluidClassic {
         this.fluid = fluid;
         setBlockName(fluid.getUnlocalizedName());
     }
-    
+
     public static BlockFluidAPcC create(Fluid fluid, Material material) {
         BlockFluidAPcC res = new BlockFluidAPcC(fluid, material);
         GameRegistry.registerBlock(res, "block" + StringUtils.capitalize(res.fluidName));
@@ -76,14 +78,16 @@ public class BlockFluidAPcC extends BlockFluidClassic {
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
         icons = new IIcon[] { iconRegister.registerIcon("apcc:" + fluidName + "_still"),
-                iconRegister.registerIcon("apcc:" + fluidName + "_flow") };
+            iconRegister.registerIcon("apcc:" + fluidName + "_flow") };
 
         fluid.setIcons(icons[0], icons[1]);
     }
 
     @Override
     public boolean canDisplace(IBlockAccess world, int x, int y, int z) {
-        if (world.getBlock(x, y, z).getMaterial().isLiquid()) {
+        if (world.getBlock(x, y, z)
+            .getMaterial()
+            .isLiquid()) {
             return false;
         }
         return super.canDisplace(world, x, y, z);
@@ -91,7 +95,9 @@ public class BlockFluidAPcC extends BlockFluidClassic {
 
     @Override
     public boolean displaceIfPossible(World world, int x, int y, int z) {
-        if (world.getBlock(x, y, z).getMaterial().isLiquid()) {
+        if (world.getBlock(x, y, z)
+            .getMaterial()
+            .isLiquid()) {
             return false;
         }
         return super.displaceIfPossible(world, x, y, z);
